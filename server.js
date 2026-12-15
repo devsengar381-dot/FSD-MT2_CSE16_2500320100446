@@ -4,6 +4,7 @@ require("dotenv").config();
 
 const app = express();
 app.use(express.json());
+app.use("/api/cart", require("./routes/cartRoutes"));
 
 app.get("/", (req, res) => {
     res.send("E-Commerce API is running");
@@ -17,4 +18,3 @@ mongoose.connect(process.env.MONGO_URI)
         });
     })
     .catch(err => console.log(err));
-    
