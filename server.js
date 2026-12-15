@@ -4,7 +4,9 @@ require("dotenv").config();
 
 const app = express();
 app.use(express.json());
+
 app.use("/api/cart", require("./routes/cartRoutes"));
+app.use("/api/orders", require("./routes/orderRoutes"));
 
 app.get("/", (req, res) => {
     res.send("E-Commerce API is running");
